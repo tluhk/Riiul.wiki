@@ -1,0 +1,1 @@
+* [Getting started](https://github.com/tluhk/Riiul/wiki/Getting-Started)
