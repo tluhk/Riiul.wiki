@@ -25,14 +25,20 @@ In the production server, there are four services that are run using docker-comp
 
 ## Services
 
-| Services name | Description | hostname | port |
-|:-:|:--|:-:|:-:|
-| Database | This service runs the Postgres database the backend uses | database | 5432 |
-| Backend | Simple node service, which runs the express application inside | backend | 8080 |
-| Frontend | The react app gets built into a static HTML and put inside an Nginx service | frontend | N/A |
-| Proxy | A reverse proxy, which passes incoming requests to the frontend and backend. Requests that path starts with "/api" get passed to the backend and the rest are sent to the frontend | N/A | 80 |
+### Database
 
-## Incoming requerst flow
+This service runs the Postgres database the backend uses
+
+### Backend
+Simple node service, which runs the express application inside
+
+### Frontend
+The react app gets built into a static HTML and put inside an Nginx service
+
+### Proxy
+A reverse proxy, which passes incoming requests to the front end and backend. Requests that path starts with "/api" get passed to the backend and the rest are sent to the frontend
+
+## Incoming request flow
 ![Incoming request drawio](https://user-images.githubusercontent.com/25078482/192831708-e499eaf0-47ff-433f-83c8-2ee8e7db0a8c.png)
 
 
