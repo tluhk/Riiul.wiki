@@ -1,0 +1,16 @@
+## Flow
+When the commit gets pushed to master, it will automatically start a pipeline which will deploy it to production server. The diagram below shows the flow of this pipeline.
+
+![Pipeline Flow)](https://user-images.githubusercontent.com/25078482/192821991-3f4e2016-e219-46ab-b373-69c7d253a239.png)
+
+## Secrets
+Some variables cannot be stored inside the config files, these variables are consumed through environment variables. During the "Update env variables" stage in the pipeline, github secret with the name "ENV" gets written into the .env file in the server and then gets consumed by apps.
+
+| Variable name | Description |
+|:-:|:--|
+| NODE_ENV | Used to set which config template gets used |
+| DATABASE_URL | Consumed by the backend app to connect to the database |
+| REACT_APP_API_URL | Consumed by the frontend app and sets the URL where all backend requests go to |
+| POSTGRES_USER | [Postgres docs](https://hub.docker.com/_/postgres#:~:text=separate%20environment%20variable.-,POSTGRES_USER,-This%20optional%20environment) |
+| POSTGRES_PASSWORD | [Postgres docs](https://hub.docker.com/_/postgres#:~:text=on%20container%20startup.-,POSTGRES_PASSWORD,-This%20environment%20variable) |
+| POSTGRES_DB | [Postgres docs](https://hub.docker.com/_/postgres#:~:text=for%20more%20details.-,POSTGRES_DB,-This%20optional%20environment) |
